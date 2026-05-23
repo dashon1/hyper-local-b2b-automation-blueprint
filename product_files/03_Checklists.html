@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hyper-Local B2B Automation Checklists</title>
+<style>
+:root {
+  --accent: #E8A020;
+  --ink: #1C1C2B;
+  --muted: #6B6B7B;
+  --paper: #F8F6F1;
+  --rule: #E0DDD5;
+  --card-bg: #FFFFFF;
+}
+
+@page { size: A4 portrait; margin: 14mm 12mm 18mm; }
+
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  margin: 0; padding: 0;
+  font-size: 10pt;
+  line-height: 1.55;
+}
+
+.cover {
+  page-break-after: always;
+  min-height: 260mm;
+  background: linear-gradient(135deg, #1C1C2B 0%, #2D2D3F 60%, #3D3D55 100%);
+  color: #F5F2EC;
+  padding: 50mm 18mm 18mm;
+}
+
+.cover-tag {
+  display: inline-block;
+  background: var(--accent);
+  color: #1C1C2B;
+  padding: 6px 14px;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.cover h1 {
+  font-size: 32pt;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 16px 0;
+  color: #FFFFFF;
+}
+
+.cover .subtitle {
+  font-size: 13pt;
+  line-height: 1.5;
+  color: rgba(245,242,236,0.85);
+  margin: 0 0 30px 0;
+}
+
+.page { padding: 15mm 18mm; page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+
+.section-num {
+  display: block;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h2.section {
+  font-size: 20pt;
+  margin: 0 0 12px 0;
+  line-height: 1.2;
+}
+
+.section-line {
+  height: 3px;
+  width: 50px;
+  background: var(--accent);
+  margin-bottom: 20px;
+}
+
+.week-header {
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 20px 25px;
+  margin: -15mm -18mm 25px -18mm;
+}
+
+.week-header h2 {
+  font-size: 18pt;
+  margin: 0;
+  color: #FFFFFF;
+}
+
+.week-header .week-tag {
+  font-size: 8pt;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.checklist-container {
+  background: var(--card-bg);
+  border: 1px solid var(--rule);
+  margin: 15px 0;
+}
+
+.checklist-header {
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 12px 18px;
+  font-weight: 700;
+  font-size: 11pt;
+}
+
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.checklist li:last-child {
+  border-bottom: none;
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--ink);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.check-content {
+  flex: 1;
+}
+
+.check-content strong {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.check-content p {
+  margin: 0;
+  font-size: 9pt;
+  color: var(--muted);
+}
+
+.sub-checklist {
+  list-style: none;
+  padding: 8px 0 0 32px;
+  margin: 0;
+}
+
+.sub-checklist li {
+  padding: 6px 0;
+  border: none;
+  font-size: 9pt;
+  color: var(--muted);
+}
+
+.sub-checklist li::before {
+  content: '- ';
+  color: var(--accent);
+}
+
+.priority-tag {
+  display: inline-block;
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  margin-left: 8px;
+}
+
+.priority-tag.high {
+  background: #FFEBEE;
+  color: #C62828;
+}
+
+.priority-tag.medium {
+  background: #FFF8E1;
+  color: #F57F17;
+}
+
+.priority-tag.low {
+  background: #E8F5E9;
+  color: #2E7D32;
+}
+
+.notes-box {
+  background: #FFF9E6;
+  border: 1px dashed var(--accent);
+  padding: 15px;
+  margin: 20px 0;
+  min-height: 50px;
+}
+
+.tip-box {
+  background: rgba(232, 160, 32, 0.1);
+  border-left: 4px solid var(--accent);
+  padding: 12px 15px;
+  margin: 15px 0;
+}
+
+.tip-box .label {
+  font-weight: 700;
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.summary-card {
+  background: var(--card-bg);
+  border: 2px solid var(--ink);
+  padding: 15px;
+  text-align: center;
+}
+
+.summary-card .num {
+  font-size: 28pt;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.summary-card .label {
+  font-size: 9pt;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <span class="cover-tag">Complete Checklists</span>
+  <h1>Automation Checklists</h1>
+  <p class="subtitle">Day-by-day execution checklists for each phase of the Hyper-Local B2B Automation Blueprint. Print, check off, and execute.</p>
+
+  <div class="summary-grid" style="margin-top: 40px;">
+    <div class="summary-card">
+      <div class="num">50</div>
+      <div class="label">Companies to Audit</div>
+    </div>
+    <div class="summary-card">
+      <div class="num">2</div>
+      <div class="label">Workflows to Build</div>
+    </div>
+    <div class="summary-card">
+      <div class="num">25</div>
+      <div class="label">Videos to Send</div>
+    </div>
+    <div class="summary-card">
+      <div class="num">2-3</div>
+      <div class="label">Retainers Target</div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEK 1 CHECKLISTS -->
+<section class="page">
+  <div class="week-header">
+    <div class="week-tag">Week 1</div>
+    <h2>Niche Auditing &amp; Friction Mapping</h2>
+  </div>
+
+  <div class="checklist-container">
+    <div class="checklist-header">Days 1-3: Niche Selection</div>
+    <ul class="checklist">
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Research local service industries</strong>
+          <p>Look for industries with $1,500+ average transaction values</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Verify market size <span class="priority-tag high">High Priority</span></strong>
+          <p>Confirm 50+ local businesses in your chosen niche</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Assess automation gaps</strong>
+          <p>Check if competitors lack online booking, chat, auto-responders</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Select and commit to your niche</strong>
+          <p>Write down why this niche and your geographic focus</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="checklist-container">
+    <div class="checklist-header">Days 4-7: Scanning Framework</div>
+    <ul class="checklist">
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Create audit spreadsheet</strong>
+          <p>Set up columns: Company, Website, GBP Score, Chat, Booking, Reviews, Flag</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Set up Google Business Profile tracking</strong>
+          <p>Create a systematic way to check GBP for each company</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Audit 50 companies <span class="priority-tag high">High Priority</span></strong>
+          <p>Score each on: GBP auto-response, chat, booking, review flow, missed calls</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Flag companies scoring below 8</strong>
+          <p>These are your prime prospects with clear automation gaps</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Export contact information</strong>
+          <p>Collect owner names, emails, phone numbers for outreach list</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="notes-box">
+    <strong>Week 1 Notes:</strong><br>
+    <br><br>
+  </div>
+</section>
+
+<!-- WEEK 2 CHECKLISTS -->
+<section class="page">
+  <div class="week-header">
+    <div class="week-tag">Week 2</div>
+    <h2>Lead-Capture &amp; Review Blueprint</h2>
+  </div>
+
+  <div class="checklist-container">
+    <div class="checklist-header">Days 8-10: Core Lead-Capture Workflow</div>
+    <ul class="checklist">
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Set up n8n account <span class="priority-tag high">High Priority</span></strong>
+          <p>Self-host on Render or use n8n.cloud for free tier</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Create webhook trigger node</strong>
+          <p>Configure POST endpoint to receive form submissions</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Build instant auto-response module <span class="priority-tag high">High Priority</span></strong>
+          <p>Send email/text within 60 seconds of inquiry receipt</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Add smart routing logic</strong>
+          <p>Tag leads by intent: quote request, support, scheduling</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Connect Google Sheets/CRM</strong>
+          <p>Log every lead automatically with timestamp and source</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Set up multi-day follow-up sequence</strong>
+          <p>Day 1: Auto-response, Day 3: Follow-up, Day 7: Final reminder</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Test the complete flow 3 times</strong>
+          <p>Verify every step works before showing to clients</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="checklist-container">
+    <div class="checklist-header">Days 11-14: 5-Star Review Generator</div>
+    <ul class="checklist">
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Create job completion trigger</strong>
+          <p>Monitor status change to "Complete" in your system</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Configure 1-hour delay <span class="priority-tag medium">Medium Priority</span></strong>
+          <p>Don't send immediately - wait for customer to settle</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Write review request template</strong>
+          <p>Make it personal, include direct Google review link</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Get Google Place ID <span class="priority-tag high">High Priority</span></strong>
+          <p>Use Google Places API or search tool to find your place ID</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Build review link with Place ID</strong>
+          <p>Format: https://search.google.com/local/writereview?placeid=[ID]</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Set up 3-day follow-up for non-reviewers</strong>
+          <p>Second request if no review after initial outreach</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Configure negative feedback alert</strong>
+          <p>Notify yourself immediately if 1-2 star review appears</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Test entire review flow end-to-end</strong>
+          <p>Complete a mock job and verify all messages send correctly</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- WEEK 3 CHECKLISTS -->
+<section class="page">
+  <div class="week-header">
+    <div class="week-tag">Week 3</div>
+    <h2>Async Loom Pitch Campaign</h2>
+  </div>
+
+  <div class="checklist-container">
+    <div class="checklist-header">Days 15-17: Video Production</div>
+    <ul class="checklist">
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Download Loom or equivalent</strong>
+          <p>Install browser extension and test recording</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Prepare custom mockups <span class="priority-tag high">High Priority</span></strong>
+          <p>Create sample landing pages/automation dashboards for target businesses</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Write video script outline</strong>
+          <p>Structure: Intro (30s), Website walkthrough (60s), Solution (60s), CTA (30s)</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Record Introduction section (0:00-0:30)</strong>
+          <p>Personal introduction with specific observation about their business</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Record Website walkthrough (0:30-1:30)</strong>
+          <p>Show live examples of missed lead capture opportunities</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Record Solution mockup (1:30-2:30)</strong>
+          <p>Walk through your blueprint solving their specific gaps</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Record Call to action (2:30-3:00)</strong>
+          <p>Clear offer: 7-day free trial, no commitment required</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Review and finalize video</strong>
+          <p>Trim dead air, ensure audio is clear, add CTA link</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="checklist-container">
+    <div class="checklist-header">Days 18-21: Outreach Campaign</div>
+    <ul class="checklist">
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Build outreach email template <span class="priority-tag high">High Priority</span></strong>
+          <p>Personalize with company name and specific observation</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Create LinkedIn connection template</strong>
+          <p>Briefer version of email for social outreach</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Build email sequence</strong>
+          <p>Day 1: Initial, Day 3: Follow-up, Day 7: Final</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Send initial batch of 10 videos</strong>
+          <p>Start with your highest-qualified prospects</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Track opens and replies</strong>
+          <p>Use UTM parameters or unique video links to monitor engagement</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Follow up on Day 3 with non-responders</strong>
+          <p>Use text message for second touch</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Send Day 5 LinkedIn touch</strong>
+          <p>Connection request with video note if available</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Send remaining 15 videos by Day 7</strong>
+          <p>Scale outreach to full prospect list</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Book meetings with responders</strong>
+          <p>Schedule 15-minute discovery calls for interested prospects</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- WEEK 4 CHECKLISTS -->
+<section class="page">
+  <div class="week-header">
+    <div class="week-tag">Week 4</div>
+    <h2>Live Implementation &amp; Value Locking</h2>
+  </div>
+
+  <div class="checklist-container">
+    <div class="checklist-header">Days 22-25: Implementation</div>
+    <ul class="checklist">
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Configure workflows with client branding <span class="priority-tag high">High Priority</span></strong>
+          <p>Update company names, logos, color schemes in templates</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Connect client's existing systems</strong>
+          <p>Forms, booking tools, CRM, email provider integration</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Set up webhook endpoints</strong>
+          <p>Ensure data flows from their systems into your automation</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Run 3 test inquiries through full flow</strong>
+          <p>Verify auto-responses, CRM logging, and follow-up sequences work</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Create client dashboard</strong>
+          <p>Simple view showing leads captured, response times, reviews</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Schedule 15-minute training session</strong>
+          <p>Walk through system, show them how to check dashboard</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Deliver quick-start documentation</strong>
+          <p>1-page guide explaining their automation system</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="checklist-container">
+    <div class="checklist-header">Days 26-30: Value Demonstration &amp; Conversion</div>
+    <ul class="checklist">
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Pull Week 1 metrics for each client</strong>
+          <p>Show: leads captured, missed calls recovered, reviews generated</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Schedule metrics review call</strong>
+          <p>Show them concrete numbers, compare to pre-automation baseline</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Present retainer proposal <span class="priority-tag high">High Priority</span></strong>
+          <p>$997/month for ongoing maintenance and optimization</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Handle objections with data</strong>
+          <p>Use specific metrics to address concerns about ROI</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Negotiate terms if needed</strong>
+          <p>3-month minimum for better rate, monthly cancel after</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Get signed agreement</strong>
+          <p>Send contract, collect payment info, set up recurring billing</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Document results for case study</strong>
+          <p>Capture metrics, testimonials, before/after comparisons</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="notes-box">
+    <strong>Week 4 Notes:</strong><br>
+    <br><br>
+  </div>
+
+  <div class="tip-box">
+    <div class="label">Conversion Tip</div>
+    <p>Focus on showing ROI in dollars saved. If you captured 8 leads worth $500 each, that's $4,000 in recovered revenue against a $997/month retainer.</p>
+  </div>
+</section>
+
+<!-- QUICK REFERENCE -->
+<section class="page">
+  <span class="section-num">Reference</span>
+  <h2 class="section">Quick Reference Cards</h2>
+  <div class="section-line"></div>
+
+  <div class="checklist-container">
+    <div class="checklist-header">Audit Scoring (Out of 10)</div>
+    <ul class="checklist">
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Google Business Profile Auto-Response (0-2)</strong>
+          <p>0 = No messages checked, 1 = Messages checked but no auto-reply, 2 = Active auto-reply</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Website Chat Agent (0-2)</strong>
+          <p>0 = No chat, 1 = Contact form only, 2 = Live chat or AI agent present</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Online Booking (0-2)</strong>
+          <p>0 = Phone only, 1 = PDF form or email request, 2 = Real scheduling link</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Review Generation (0-2)</strong>
+          <p>0 = No system, 1 = Manual requests, 2 = Automated review flow</p>
+        </div>
+      </li>
+      <li>
+        <div class="checkbox"></div>
+        <div class="check-content">
+          <strong>Missed Call Handling (0-2)</strong>
+          <p>0 = Voicemail only, 1 = Callback request form, 2 = Voicemail-to-text alert</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="num">0-4</div>
+      <div class="label">Prime Target</div>
+    </div>
+    <div class="summary-card">
+      <div class="num">5-6</div>
+      <div class="label">Good Prospect</div>
+    </div>
+    <div class="summary-card">
+      <div class="num">7-8</div>
+      <div class="label">Future Target</div>
+    </div>
+    <div class="summary-card">
+      <div class="num">9-10</div>
+      <div class="label">Too Advanced</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

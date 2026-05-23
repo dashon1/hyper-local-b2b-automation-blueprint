@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Hyper-Local B2B Implementation Workbook</title>
+<style>
+:root {
+  --accent: #E8A020;
+  --ink: #1C1C2B;
+  --muted: #6B6B7B;
+  --paper: #F8F6F1;
+  --rule: #E0DDD5;
+  --card-bg: #FFFFFF;
+  --fill-bg: #FFF9E6;
+}
+
+@page { size: A4 portrait; margin: 14mm 12mm 18mm; }
+
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  margin: 0; padding: 0;
+  font-size: 10pt;
+  line-height: 1.55;
+}
+
+.cover {
+  page-break-after: always;
+  min-height: 260mm;
+  background: linear-gradient(135deg, #E8A020 0%, #F5B84C 50%, #FFD180 100%);
+  color: #1C1C2B;
+  padding: 50mm 18mm 18mm;
+  position: relative;
+}
+
+.cover-tag {
+  display: inline-block;
+  background: #1C1C2B;
+  color: #FFFFFF;
+  padding: 6px 14px;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.cover h1 {
+  font-size: 32pt;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 16px 0;
+  color: #1C1C2B;
+}
+
+.cover .subtitle {
+  font-size: 13pt;
+  line-height: 1.5;
+  color: rgba(28,28,43,0.8);
+  margin: 0 0 30px 0;
+}
+
+.page { padding: 15mm 18mm; page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+
+.section-num {
+  display: block;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h2.section {
+  font-size: 20pt;
+  margin: 0 0 12px 0;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.section-line {
+  height: 3px;
+  width: 50px;
+  background: var(--accent);
+  margin-bottom: 20px;
+}
+
+.worksheet {
+  background: var(--card-bg);
+  border: 2px solid var(--ink);
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.worksheet h3 {
+  margin: 0 0 15px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--accent);
+}
+
+.fill-line {
+  display: inline-block;
+  min-width: 120px;
+  border-bottom: 1px solid var(--ink);
+  margin: 0 5px;
+}
+
+.fill-block {
+  background: var(--fill-bg);
+  border: 1px dashed var(--accent);
+  padding: 15px;
+  margin: 15px 0;
+  min-height: 60px;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.checkbox-item:last-child { border-bottom: none; }
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--ink);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.checkbox-content { flex: 1; }
+
+.number-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+}
+
+.number-input label {
+  font-weight: 600;
+  min-width: 150px;
+}
+
+.number-input input {
+  width: 80px;
+  padding: 8px;
+  border: 1px solid var(--rule);
+  font-size: 10pt;
+}
+
+.week-box {
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.week-box h3 {
+  color: var(--accent);
+  margin: 0 0 10px 0;
+}
+
+.week-box ul { margin: 10px 0; padding-left: 20px; }
+.week-box li { margin-bottom: 8px; }
+
+.action-card {
+  background: #FFFFFF;
+  border-left: 4px solid var(--accent);
+  padding: 15px 20px;
+  margin: 15px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.action-card h4 {
+  margin: 0 0 8px 0;
+  font-size: 12pt;
+}
+
+.action-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 9pt;
+}
+
+table.grid-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+}
+
+table.grid-table th,
+table.grid-table td {
+  border: 1px solid var(--rule);
+  padding: 10px;
+  text-align: left;
+}
+
+table.grid-table th {
+  background: var(--ink);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 9pt;
+}
+
+table.grid-table td {
+  height: 40px;
+  vertical-align: middle;
+}
+
+.goal-section {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.goal-card {
+  background: var(--card-bg);
+  border: 2px solid var(--accent);
+  padding: 20px;
+  text-align: center;
+}
+
+.goal-card .big-number {
+  font-size: 36pt;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.goal-card .label {
+  font-size: 11pt;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.notes-section {
+  background: var(--fill-bg);
+  border: 1px dashed var(--accent);
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.notes-section h4 {
+  margin: 0 0 15px 0;
+}
+
+.notes-lines {
+  border-bottom: 1px solid var(--rule);
+  height: 35px;
+  margin-bottom: 10px;
+}
+
+.signature-block {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  margin: 30px 0;
+  padding: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--rule);
+}
+
+.signature-line {
+  border-top: 1px solid var(--ink);
+  padding-top: 8px;
+  text-align: center;
+  font-size: 9pt;
+  color: var(--muted);
+}
+
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <span class="cover-tag">Workbook</span>
+  <h1>Implementation Workbook</h1>
+  <p class="subtitle">Your action-driven companion to the Hyper-Local B2B Automation Blueprint. Fill in, check off, and execute your way to recurring retainers.</p>
+
+  <div class="signature-block" style="background: transparent; border: none; margin-top: 40px;">
+    <div class="signature-line">
+      <div>Your Name</div>
+      <div style="height: 30px;"></div>
+    </div>
+    <div class="signature-line">
+      <div>Start Date</div>
+      <div style="height: 30px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEK 1 WORKSHEET -->
+<section class="page">
+  <span class="section-num">Week 1</span>
+  <h2 class="section">Niche Auditing &amp; Friction Mapping</h2>
+  <div class="section-line"></div>
+
+  <div class="worksheet">
+    <h3>My Selected Niche</h3>
+    <p><strong>Industry:</strong> <span class="fill-line" style="min-width: 200px;"></span></p>
+    <p><strong>Why this niche:</strong> <span class="fill-line" style="min-width: 300px;"></span></p>
+    <p><strong>Geographic focus:</strong> <span class="fill-line" style="min-width: 200px;"></span></p>
+    <p><strong>Estimated market size:</strong> <span class="fill-line" style="min-width: 100px;"></span> companies</p>
+  </div>
+
+  <div class="worksheet">
+    <h3>Audit Tracker</h3>
+    <table class="grid-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Company Name</th>
+          <th>Website</th>
+          <th>GBP Score</th>
+          <th>Chat?</th>
+          <th>Booking?</th>
+          <th>Reviews</th>
+          <th>Flagged?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>4</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>6</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>7</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>8</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>9</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>10</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="goal-section">
+    <div class="goal-card">
+      <div class="big-number">50</div>
+      <div class="label">Companies to Audit</div>
+    </div>
+    <div class="goal-card">
+      <div class="big-number">30+</div>
+      <div class="label">Qualified Prospects</div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEK 2 WORKSHEET -->
+<section class="page">
+  <span class="section-num">Week 2</span>
+  <h2 class="section">Lead-Capture &amp; Review Blueprint</h2>
+  <div class="section-line"></div>
+
+  <div class="action-card">
+    <h4>Automation Platform Selection</h4>
+    <p>Which platform will you use for your workflows?</p>
+    <div style="display: flex; gap: 20px; margin-top: 10px;">
+      <div class="checkbox-item" style="border: none; padding: 0;">
+        <div class="checkbox"></div>
+        <span>n8n (Free, self-hosted)</span>
+      </div>
+      <div class="checkbox-item" style="border: none; padding: 0;">
+        <div class="checkbox"></div>
+        <span>Make.com</span>
+      </div>
+      <div class="checkbox-item" style="border: none; padding: 0;">
+        <div class="checkbox"></div>
+        <span>Zapier</span>
+      </div>
+      <div class="checkbox-item" style="border: none; padding: 0;">
+        <div class="checkbox"></div>
+        <span>Pabbly</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="worksheet">
+    <h3>Lead-Capture Workflow Checklist</h3>
+    <div class="checkbox-item">
+      <div class="checkbox"></div>
+      <div class="checkbox-content">
+        <strong>Webhook trigger configured</strong>
+        <p style="margin: 5px 0 0 0; font-size: 9pt; color: var(--muted);">Endpoint URL: ________________________</p>
+      </div>
+    </div>
+    <div class="checkbox-item">
+      <div class="checkbox"></div>
+      <div class="checkbox-content">
+        <strong>Instant auto-response set up</strong>
+        <p style="margin: 5px 0 0 0; font-size: 9pt; color: var(--muted);">Response time: ______ seconds</p>
+      </div>
+    </div>
+    <div class="checkbox-item">
+      <div class="checkbox"></div>
+      <div class="checkbox-content">
+        <strong>CRM/Sheets integration working</strong>
+      </div>
+    </div>
+    <div class="checkbox-item">
+      <div class="checkbox"></div>
+      <div class="checkbox-content">
+        <strong>Multi-day follow-up sequence active</strong>
+      </div>
+    </div>
+    <div class="checkbox-item">
+      <div class="checkbox"></div>
+      <div class="checkbox-content">
+        <strong>Test inquiries passing through</strong>
+        <p style="margin: 5px 0 0 0; font-size: 9pt; color: var(--muted);">Test count: ______</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="worksheet">
+    <h3>Review Generator Setup</h3>
+    <div class="checkbox-item">
+      <div class="checkbox"></div>
+      <div class="checkbox-content">
+        <strong>Job completion trigger configured</strong>
+      </div>
+    </div>
+    <div class="checkbox-item">
+      <div class="checkbox"></div>
+      <div class="checkbox-content">
+        <strong>1-hour delay tested and working</strong>
+      </div>
+    </div>
+    <div class="checkbox-item">
+      <div class="checkbox"></div>
+      <div class="checkbox-content">
+        <strong>Google review link generator set up</strong>
+        <p style="margin: 5px 0 0 0; font-size: 9pt; color: var(--muted);">Place ID: ________________________</p>
+      </div>
+    </div>
+    <div class="checkbox-item">
+      <div class="checkbox"></div>
+      <div class="checkbox-content">
+        <strong>3-day follow-up for non-reviewers</strong>
+      </div>
+    </div>
+    <div class="checkbox-item">
+      <div class="checkbox"></div>
+      <div class="checkbox-content">
+        <strong>Negative feedback alert configured</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEK 3 WORKSHEET -->
+<section class="page">
+  <span class="section-num">Week 3</span>
+  <h2 class="section">Async Loom Pitch Campaign</h2>
+  <div class="section-line"></div>
+
+  <div class="worksheet">
+    <h3>Video Pitch Details</h3>
+    <p><strong>Video URL:</strong> <span class="fill-line" style="min-width: 300px;"></span></p>
+    <p><strong>Recording date:</strong> <span class="fill-line" style="min-width: 150px;"></span></p>
+    <p><strong>Duration:</strong> <span class="fill-line" style="min-width: 60px;"></span> minutes</p>
+  </div>
+
+  <div class="action-card">
+    <h4>Video Sections Completed</h4>
+    <p>Check off each section as you record it.</p>
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 15px;">
+      <div class="checkbox-item" style="border: none; padding: 0;">
+        <div class="checkbox"></div>
+        <span>0:00-0:30 Introduction</span>
+      </div>
+      <div class="checkbox-item" style="border: none; padding: 0;">
+        <div class="checkbox"></div>
+        <span>0:30-1:30 Website walkthrough</span>
+      </div>
+      <div class="checkbox-item" style="border: none; padding: 0;">
+        <div class="checkbox"></div>
+        <span>1:30-2:30 Solution mockup</span>
+      </div>
+      <div class="checkbox-item" style="border: none; padding: 0;">
+        <div class="checkbox"></div>
+        <span>2:30-3:00 Call to action</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="worksheet">
+    <h3>Outreach Tracker</h3>
+    <table class="grid-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Company</th>
+          <th>Contact</th>
+          <th>Method</th>
+          <th>Sent</th>
+          <th>Opened</th>
+          <th>Replied</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="goal-section">
+    <div class="goal-card">
+      <div class="big-number">25</div>
+      <div class="label">Videos to Send</div>
+    </div>
+    <div class="goal-card">
+      <div class="big-number">3%</div>
+      <div class="label">Reply Rate Target</div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEK 4 WORKSHEET -->
+<section class="page">
+  <span class="section-num">Week 4</span>
+  <h2 class="section">Live Implementation &amp; Value Locking</h2>
+  <div class="section-line"></div>
+
+  <div class="worksheet">
+    <h3>Trial Client Information</h3>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+      <div>
+        <p><strong>Client 1:</strong></p>
+        <p>Name: _________________</p>
+        <p>Company: ____________</p>
+        <p>Email: ______________</p>
+        <p>Start Date: __________</p>
+      </div>
+      <div>
+        <p><strong>Client 2:</strong></p>
+        <p>Name: _________________</p>
+        <p>Company: ____________</p>
+        <p>Email: ______________</p>
+        <p>Start Date: __________</p>
+      </div>
+      <div>
+        <p><strong>Client 3:</strong></p>
+        <p>Name: _________________</p>
+        <p>Company: ____________</p>
+        <p>Email: ______________</p>
+        <p>Start Date: __________</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="worksheet">
+    <h3>Implementation Progress</h3>
+    <div class="checkbox-item">
+      <div class="checkbox"></div>
+      <div class="checkbox-content">
+        <strong>Workflows configured with client branding</strong>
+      </div>
+    </div>
+    <div class="checkbox-item">
+      <div class="checkbox"></div>
+      <div class="checkbox-content">
+        <strong>Integrations connected and tested</strong>
+      </div>
+    </div>
+    <div class="checkbox-item">
+      <div class="checkbox"></div>
+      <div class="checkbox-content">
+        <strong>Client training session completed</strong>
+      </div>
+    </div>
+    <div class="checkbox-item">
+      <div class="checkbox"></div>
+      <div class="checkbox-content">
+        <strong>Dashboard set up and accessible</strong>
+      </div>
+    </div>
+    <div class="checkbox-item">
+      <div class="checkbox"></div>
+      <div class="checkbox-content">
+        <strong>Quick-start guide delivered</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="worksheet">
+    <h3>Weekly Metrics Log</h3>
+    <table class="grid-table">
+      <thead>
+        <tr>
+          <th>Week</th>
+          <th>Leads Captured</th>
+          <th>Reviews Generated</th>
+          <th>Response Time</th>
+          <th>Value Demonstrated</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Week 4</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Week 5</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Week 6</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Week 7</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Week 8</td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="goal-section">
+    <div class="goal-card">
+      <div class="big-number">$997</div>
+      <div class="label">Target Retainer/Month</div>
+    </div>
+    <div class="goal-card">
+      <div class="big-number">2-3</div>
+      <div class="label">Active Retainers</div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTES SECTION -->
+<section class="page">
+  <span class="section-num">Notes</span>
+  <h2 class="section">Workspace &amp; Reflections</h2>
+  <div class="section-line"></div>
+
+  <div class="notes-section">
+    <h4>Week 1 Reflections</h4>
+    <div class="notes-lines"></div>
+    <div class="notes-lines"></div>
+    <div class="notes-lines"></div>
+    <div class="notes-lines"></div>
+  </div>
+
+  <div class="notes-section">
+    <h4>Week 2 Reflections</h4>
+    <div class="notes-lines"></div>
+    <div class="notes-lines"></div>
+    <div class="notes-lines"></div>
+    <div class="notes-lines"></div>
+  </div>
+
+  <div class="notes-section">
+    <h4>Week 3 Reflections</h4>
+    <div class="notes-lines"></div>
+    <div class="notes-lines"></div>
+    <div class="notes-lines"></div>
+    <div class="notes-lines"></div>
+  </div>
+
+  <div class="notes-section">
+    <h4>Week 4 Reflections</h4>
+    <div class="notes-lines"></div>
+    <div class="notes-lines"></div>
+    <div class="notes-lines"></div>
+    <div class="notes-lines"></div>
+  </div>
+
+  <div class="notes-section">
+    <h4>Key Learnings &amp; Takeaways</h4>
+    <div class="notes-lines"></div>
+    <div class="notes-lines"></div>
+    <div class="notes-lines"></div>
+    <div class="notes-lines"></div>
+    <div class="notes-lines"></div>
+    <div class="notes-lines"></div>
+  </div>
+
+  <div class="signature-block">
+    <div class="signature-line">
+      <div>Completion Date</div>
+      <div style="height: 30px;"></div>
+    </div>
+    <div class="signature-line">
+      <div>Retainers Signed</div>
+      <div style="height: 30px;"></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

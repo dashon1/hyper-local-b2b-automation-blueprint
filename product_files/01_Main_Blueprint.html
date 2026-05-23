@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hyper-Local B2B Automation Blueprint</title>
+<style>
+:root {
+  --accent: #E8A020;
+  --ink: #1C1C2B;
+  --muted: #6B6B7B;
+  --paper: #F8F6F1;
+  --rule: #E0DDD5;
+  --card-bg: #FFFFFF;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 14mm 12mm;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  margin: 0;
+  padding: 0;
+  font-size: 10pt;
+  line-height: 1.55;
+}
+
+.cover {
+  page-break-after: always;
+  min-height: 260mm;
+  background: linear-gradient(135deg, #1C1C2B 0%, #2D2D3F 60%, #3D3D55 100%);
+  color: #F5F2EC;
+  padding: 50mm 18mm 18mm;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(232, 160, 32, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.cover::after {
+  content: '';
+  position: absolute;
+  bottom: 40px;
+  left: -40px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(232, 160, 32, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.cover-tag {
+  display: inline-block;
+  background: var(--accent);
+  color: #1C1C2B;
+  padding: 6px 14px;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.cover h1 {
+  font-size: 32pt;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 16px 0;
+  color: #FFFFFF;
+}
+
+.cover .subtitle {
+  font-size: 13pt;
+  line-height: 1.5;
+  color: rgba(245, 242, 236, 0.85);
+  margin: 0 0 30px 0;
+  max-width: 85%;
+}
+
+.cover-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.meta-stats {
+  display: flex;
+  gap: 30px;
+}
+
+.meta-stat .num {
+  font-size: 24pt;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.meta-stat .lbl {
+  font-size: 8pt;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.cover-info {
+  font-size: 8pt;
+  color: rgba(255,255,255,0.5);
+  text-align: right;
+  line-height: 1.6;
+}
+
+.toc {
+  page-break-after: always;
+  padding: 20mm 18mm;
+}
+
+.toc h2 {
+  font-size: 18pt;
+  margin: 0 0 20px 0;
+  color: var(--ink);
+}
+
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.toc-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.toc-list li:last-child {
+  border-bottom: none;
+}
+
+.toc-list a {
+  color: var(--ink);
+  text-decoration: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.toc-list a::after {
+  content: attr(data-page);
+  color: var(--muted);
+  font-size: 9pt;
+}
+
+.page {
+  padding: 15mm 18mm;
+  page-break-after: always;
+}
+
+.page:last-child {
+  page-break-after: auto;
+}
+
+.section-num {
+  display: block;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h2.section {
+  font-size: 20pt;
+  margin: 0 0 12px 0;
+  line-height: 1.2;
+}
+
+.section-line {
+  height: 3px;
+  width: 50px;
+  background: var(--accent);
+  margin-bottom: 20px;
+}
+
+p.lead {
+  font-size: 11pt;
+  color: var(--muted);
+  margin: 0 0 18px 0;
+}
+
+h3 {
+  font-size: 13pt;
+  margin: 20px 0 10px 0;
+}
+
+h4 {
+  font-size: 11pt;
+  margin: 15px 0 8px 0;
+}
+
+ul, ol {
+  margin: 0 0 15px 0;
+  padding-left: 18px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+.week-header {
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 20px 25px;
+  margin: -15mm -18mm 25px -18mm;
+  page-break-inside: avoid;
+}
+
+.week-header .week-tag {
+  font-size: 8pt;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.week-header h2 {
+  font-size: 18pt;
+  margin: 0;
+  color: #FFFFFF;
+}
+
+.week-header .desc {
+  font-size: 10pt;
+  color: rgba(255,255,255,0.7);
+  margin: 8px 0 0 0;
+}
+
+.day-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.day-card {
+  background: var(--card-bg);
+  border: 1px solid var(--rule);
+  padding: 12px;
+  font-size: 8pt;
+  page-break-inside: avoid;
+}
+
+.day-card .day-num {
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.phase-block {
+  background: var(--card-bg);
+  border: 1px solid var(--rule);
+  padding: 20px;
+  margin: 15px 0;
+  page-break-inside: avoid;
+}
+
+.phase-block h3 {
+  margin-top: 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--accent);
+}
+
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+.checklist li {
+  padding: 8px 0 8px 28px;
+  position: relative;
+  border-bottom: 1px solid var(--rule);
+}
+
+.checklist li:last-child {
+  border-bottom: none;
+}
+
+.checklist li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--accent);
+  border-radius: 3px;
+}
+
+.step-box {
+  background: linear-gradient(135deg, #1C1C2B 0%, #2D2D3F 100%);
+  color: #FFFFFF;
+  padding: 20px;
+  margin: 20px 0;
+  page-break-inside: avoid;
+}
+
+.step-box h3 {
+  color: var(--accent);
+  margin-top: 0;
+}
+
+.step-box ol {
+  color: rgba(255,255,255,0.9);
+}
+
+.step-box li::before {
+  border-color: var(--accent);
+}
+
+.callout {
+  background: rgba(232, 160, 32, 0.1);
+  border-left: 4px solid var(--accent);
+  padding: 15px 20px;
+  margin: 15px 0;
+}
+
+.callout .label {
+  font-weight: 700;
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.metric-card {
+  background: var(--card-bg);
+  border: 1px solid var(--rule);
+  padding: 18px;
+  text-align: center;
+  page-break-inside: avoid;
+}
+
+.metric-card .value {
+  font-size: 24pt;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.metric-card .label {
+  font-size: 9pt;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.template-box {
+  background: #F0F4F8;
+  border: 1px solid #D0D8E0;
+  padding: 20px;
+  margin: 15px 0;
+  font-family: 'Courier New', monospace;
+  font-size: 9pt;
+  page-break-inside: avoid;
+}
+
+.template-box .title {
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+  font-family: -apple-system, sans-serif;
+}
+
+.email-example {
+  background: #FAFAFA;
+  border: 1px solid var(--rule);
+  padding: 15px;
+  margin: 10px 0;
+  font-size: 9pt;
+  page-break-inside: avoid;
+}
+
+.email-example .sender {
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.email-example .subject {
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.email-example .body {
+  color: #444;
+  line-height: 1.6;
+}
+
+.final-block {
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 30px;
+  margin: 20px 0;
+  page-break-inside: avoid;
+}
+
+.final-block h3 {
+  color: var(--accent);
+  margin-top: 0;
+}
+
+.final-block .outcome {
+  display: flex;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.final-block .outcome-item {
+  flex: 1;
+  text-align: center;
+}
+
+.final-block .outcome-item .num {
+  font-size: 28pt;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.footer {
+  position: fixed;
+  bottom: 10mm;
+  left: 18mm;
+  right: 18mm;
+  font-size: 8pt;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+
+@page {
+  margin: 14mm 12mm 18mm;
+}
+
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <span class="cover-tag">Business Automation Blueprint</span>
+  <h1>The Hyper-Local B2B Automation Blueprint</h1>
+  <p class="subtitle">Secure 2-3 recurring local retainers by auditing service businesses and implementing plug-and-play AI automation workflows in 30 days.</p>
+
+  <div class="cover-meta">
+    <div class="meta-stats">
+      <div class="meta-stat">
+        <div class="num">4</div>
+        <div class="lbl">Weeks</div>
+      </div>
+      <div class="meta-stat">
+        <div class="num">30</div>
+        <div class="lbl">Days</div>
+      </div>
+      <div class="meta-stat">
+        <div class="num">3</div>
+        <div class="lbl">Retainers</div>
+      </div>
+    </div>
+    <div class="cover-info">
+      YOUR EXECUTION PLAYBOOK<br>
+      Week 1: Audit Local Market<br>
+      Week 2: Build Base Template<br>
+      Week 3: Live Video Pitch<br>
+      Week 4: Deploy &amp; Retain
+    </div>
+  </div>
+</section>
+
+<!-- TABLE OF CONTENTS -->
+<section class="toc page">
+  <h2>What's Inside</h2>
+  <ul class="toc-list">
+    <li><a href="#week1">Week 1: Niche Auditing &amp; Friction Mapping<span data-page>3</span></a></li>
+    <li><a href="#week2">Week 2: Lead-Capture &amp; Review Blueprint<span data-page>6</span></a></li>
+    <li><a href="#week3">Week 3: Async Loom Pitch Campaign<span data-page>9</span></a></li>
+    <li><a href="#week4">Week 4: Live Implementation &amp; Value Locking<span data-page>11</span></a></li>
+    <li><a href="#templates">Automation Templates &amp; Scripts<span data-page>13</span></a></li>
+    <li><a href="#metrics">Success Metrics &amp; Tracking<span data-page>15</span></a></li>
+  </ul>
+</section>
+
+<!-- WEEK 1 -->
+<section class="page" id="week1">
+  <div class="week-header">
+    <div class="week-tag">Week 1</div>
+    <h2>Niche Auditing &amp; Friction Mapping</h2>
+    <p class="desc">Pick a local industry with high transaction values. Scan 50 companies' digital footprints.</p>
+  </div>
+
+  <h3>Days 1-3: Niche Selection</h3>
+  <p class="lead">Choose an industry where average jobs exceed $1,500 and most competitors lack automation.</p>
+
+  <div class="phase-block">
+    <h3>Target Industry Criteria</h3>
+    <ul class="checklist">
+      <li>Average transaction value above $1,500</li>
+      <li>50+ local businesses serving your area</li>
+      <li>Limited or no online booking capabilities</li>
+      <li>No automated response systems visible</li>
+      <li>Relies heavily on phone call lead capture</li>
+      <li>Reviews significantly impact purchasing decisions</li>
+    </ul>
+  </div>
+
+  <h3>Recommended Niches</h3>
+  <div class="day-grid">
+    <div class="day-card">
+      <div class="day-num">HVAC</div>
+      <p>AC/Heating services, $150-500 avg job, high repeat revenue</p>
+    </div>
+    <div class="day-card">
+      <div class="day-num">Roofing</div>
+      <p>Roof repair/replacement, $5K-50K projects, seasonal demand</p>
+    </div>
+    <div class="day-card">
+      <div class="day-num">Plumbing</div>
+      <p>Emergency &amp; routine, $150-2000+ jobs, urgent needs</p>
+    </div>
+    <div class="day-card">
+      <div class="day-num">Electricians</div>
+      <p>Residential/commercial, code compliance work</p>
+    </div>
+    <div class="day-card">
+      <div class="day-num">Pools</div>
+      <p>Installation/maintenance, premium service area</p>
+    </div>
+    <div class="day-card">
+      <div class="day-num">Landscaping</div>
+      <p>Design/build, recurring maintenance contracts</p>
+    </div>
+    <div class="day-card">
+      <div class="day-num">Weddings</div>
+      <p>Photography/catering, high-value, seasonal</p>
+    </div>
+  </div>
+
+  <h3>Days 4-7: Scanning Framework</h3>
+  <p class="lead">Build your audit spreadsheet. Score each company on automation readiness.</p>
+
+  <div class="step-box">
+    <h3>Your Audit Checklist (Score 1-5 each)</h3>
+    <ol>
+      <li><strong>Google Business Profile</strong> - Has auto-responder for messages?</li>
+      <li><strong>Website Chat</strong> - Live chat or AI chat agent present?</li>
+      <li><strong>Booking System</strong> - Online scheduling link available?</li>
+      <li><strong>Response Time</strong> - Auto-reply acknowledging inquiries?</li>
+      <li><strong>Review Flow</strong> - Systematic review generation process?</li>
+      <li><strong>Missed Call Handling</strong> - Voicemail-to-text or callback system?</li>
+    </ol>
+  </div>
+
+  <div class="callout">
+    <div class="label">Pro Tip</div>
+    <p>Flag companies scoring 8 or below on automation. These are your prime prospects. Their gaps are your value proposition.</p>
+  </div>
+
+  <h3>Output Deliverable</h3>
+  <div class="phase-block">
+    <h3>50-Company Audit Spreadsheet</h3>
+    <ul class="checklist">
+      <li>Business name and contact info</li>
+      <li>Google Maps listing URL</li>
+      <li>Website URL</li>
+      <li>Google Business Profile score (1-10)</li>
+      <li>Website chatbot presence (Y/N)</li>
+      <li>Online booking availability (Y/N)</li>
+      <li>Google reviews count and average rating</li>
+      <li>Response time observed</li>
+      <li>Missed opportunity flags</li>
+      <li>Contact status (not contacted / contacted / pitched / engaged)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- WEEK 2 -->
+<section class="page" id="week2">
+  <div class="week-header">
+    <div class="week-tag">Week 2</div>
+    <h2>Lead-Capture &amp; Review Blueprint</h2>
+    <p class="desc">Build your plug-and-play automation workflows in n8n or Make.com.</p>
+  </div>
+
+  <h3>Days 8-10: Core Lead-Capture Workflow</h3>
+  <p class="lead">Create a system that captures every inquiry and responds instantly—even at 2 AM.</p>
+
+  <div class="step-box">
+    <h3>Lead-Capture Automation Architecture</h3>
+    <ol>
+      <li><strong>Webhook Entry Point</strong> - Form submissions, chat inquiries, phone leads</li>
+      <li><strong>Instant Acknowledgment</strong> - Text/email auto-response within 60 seconds</li>
+      <li><strong>Smart Routing</strong> - Tag by intent (quote request, support, scheduling)</li>
+      <li><strong>CRM Update</strong> - Log to Google Sheets or your CRM automatically</li>
+      <li><strong>Follow-up Sequence</strong> - Multi-day follow-up if no response</li>
+    </ol>
+  </div>
+
+  <h3>Sample Auto-Response Text</h3>
+  <div class="email-example">
+    <div class="sender">From: Your Business Name</div>
+    <div class="subject">Thanks for reaching out! We typically respond within 2 hours.</div>
+    <div class="body">
+      Hi {{first_name}},<br><br>
+      Thanks for contacting {{business_name}}! We've received your {{inquiry_type}} request and a team member will follow up with you shortly.<br><br>
+      In the meantime, feel free to book a time directly: [booking_link]<br><br>
+      - The {{business_name}} Team
+    </div>
+  </div>
+
+  <h3>Days 11-14: 5-Star Review Generator</h3>
+  <p class="lead">Turn completed jobs into review goldmines with automated, beautifully-written feedback requests.</p>
+
+  <div class="phase-block">
+    <h3>Review Generation Workflow</h3>
+    <ul class="checklist">
+      <li><strong>Trigger:</strong> Job status updates to "Complete" in your system</li>
+      <li><strong>Delay:</strong> Wait 1 hour post-completion</li>
+      <li><strong>Message:</strong> Send personalized review request with direct link</li>
+      <li><strong>Follow-up:</strong> Second request 3 days later if unreviewed</li>
+      <li><strong>Escalation:</strong> Alert you if negative feedback appears</li>
+    </ul>
+  </div>
+
+  <h3>Review Request Template</h3>
+  <div class="email-example">
+    <div class="sender">From: {{business_name}}</div>
+    <div class="subject">How'd we do? We'd love your feedback!</div>
+    <div class="body">
+      Hi {{customer_name}},<br><br>
+      Great working with you on your recent {{project_type}}! We'd love to hear about your experience.<br><br>
+      If you have a moment, we'd really appreciate a quick review on Google: [google_review_link]<br><br>
+      Your feedback helps local businesses like ours serve our community better.<br><br>
+      Best regards,<br>
+      {{business_name}} Team
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="label">Key Metric</div>
+    <p>Businesses without automated review generation typically get 2-5% of customers to leave reviews. Automation can push this to 15-25%.</p>
+  </div>
+</section>
+
+<!-- WEEK 3 -->
+<section class="page" id="week3">
+  <div class="week-header">
+    <div class="week-tag">Week 3</div>
+    <h2>Async Loom Pitch Campaign</h2>
+    <p class="desc">Record specific video pitches and send them via direct outreach.</p>
+  </div>
+
+  <h3>Days 15-17: Video Production</h3>
+  <p class="lead">Create 3-minute async video pitches that show exactly where leads are being lost.</p>
+
+  <div class="step-box">
+    <h3>Video Structure (3 Minutes)</h3>
+    <ol>
+      <li><strong>0:00-0:30</strong> - Introduction + specific observation about their business</li>
+      <li><strong>0:30-1:30</strong> - Walk through their website showing missed opportunities</li>
+      <li><strong>1:30-2:30</strong> - Show your blueprint mockup solving their specific gaps</li>
+      <li><strong>2:30-3:00</strong> - Call to action + 7-day free trial offer</li>
+    </ol>
+  </div>
+
+  <h3>Days 18-21: Outreach Campaign</h3>
+  <p class="lead">Personalize each video link and send via email and LinkedIn.</p>
+
+  <div class="phase-block">
+    <h3>Outreach Sequence</h3>
+    <ul class="checklist">
+      <li><strong>Day 1:</strong> Initial video email with personalization</li>
+      <li><strong>Day 3:</strong> Follow-up text if no response</li>
+      <li><strong>Day 5:</strong> LinkedIn connection with video note</li>
+      <li><strong>Day 7:</strong> Final follow-up with urgency (limited trial slots)</li>
+      <li><strong>Day 10:</strong> Soft re-engagement (case study or social proof)</li>
+    </ul>
+  </div>
+
+  <h3>Initial Outreach Email</h3>
+  <div class="email-example">
+    <div class="sender">From: [Your Name]</div>
+    <div class="subject">Quick audit of [Company Name]'s website</div>
+    <div class="body">
+      Hi {{first_name}},<br><br>
+      I noticed {{company_name}} on Google and checked out your website. Quick question: are you capturing all the inquiries coming in?<br><br>
+      I made a 3-minute video showing a few opportunities I spotted—nothing pushy, just observations. If you're curious:<br><br>
+      [VIDEO_LINK]<br><br>
+      I'm offering a 7-day free trial of an automation system that captures missed leads and generates Google reviews automatically.<br><br>
+      No commitment needed. Would love to show you what's possible.<br><br>
+      {{your_name}}
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="label">Success Benchmark</div>
+    <p>A 3% reply rate on cold outreach is strong. Focus on quality of conversations, not quantity of sends.</p>
+  </div>
+</section>
+
+<!-- WEEK 4 -->
+<section class="page" id="week4">
+  <div class="week-header">
+    <div class="week-tag">Week 4</div>
+    <h2>Live Implementation &amp; Value Locking</h2>
+    <p class="desc">Deploy for engaged prospects and convert trials into permanent retainers.</p>
+  </div>
+
+  <h3>Days 22-25: Implementation</h3>
+  <p class="lead">Deploy your pre-built automation framework for trial clients.</p>
+
+  <div class="phase-block">
+    <h3>Implementation Checklist</h3>
+    <ul class="checklist">
+      <li><strong>Setup:</strong> Configure n8n workflows with their branding</li>
+      <li><strong>Integration:</strong> Connect their forms, booking system, CRM</li>
+      <li><strong>Testing:</strong> Run 3 test inquiries through the full flow</li>
+      <li><strong>Training:</strong> 15-minute walkthrough with the owner/staff</li>
+      <li><strong>Dashboard:</strong> Set up simple metrics dashboard they can check</li>
+      <li><strong>Documentation:</strong> Provide quick-start guide for their team</li>
+    </ul>
+  </div>
+
+  <h3>Days 26-30: Value Demonstration</h3>
+  <p class="lead">Show concrete results weekly. Use real numbers to justify the retainer conversion.</p>
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="value">8</div>
+      <div class="label">Missed Calls Captured</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">4</div>
+      <div class="label">New Google Reviews</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">23</div>
+      <div class="label">Avg Response Time (min)</div>
+    </div>
+  </div>
+
+  <div class="final-block">
+    <h3>Week 4 Outcomes</h3>
+    <p>By the end of Week 4, you should have:</p>
+    <ul>
+      <li>2-3 clients actively testing your system</li>
+      <li>Clear metrics showing captured leads</li>
+      <li>Documented value demonstrated to each client</li>
+      <li>Proposal ready for retainer conversion</li>
+    </ul>
+
+    <div class="outcome">
+      <div class="outcome-item">
+        <div class="num">2-3</div>
+        <div>Active Trial Clients</div>
+      </div>
+      <div class="outcome-item">
+        <div class="num">$997</div>
+        <div>Target Monthly Retainer</div>
+      </div>
+      <div class="outcome-item">
+        <div class="num">$2-3K</div>
+        <div>Potential MRR</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Retainer Proposal Structure</h3>
+  <div class="step-box">
+    <h3>Monthly Retainer Components</h3>
+    <ol>
+      <li><strong>Automation Maintenance</strong> - $497/mo - Keep systems running</li>
+      <li><strong>Lead Optimization</strong> - $297/mo - A/B test CTAs, copy</li>
+      <li><strong>Review Generation</strong> - $197/mo - Ongoing review automation</li>
+      <li><strong>Monthly Reporting</strong> - Included - Dashboard + insights</li>
+    </ol>
+    <p style="margin-top: 15px; color: var(--accent);"><strong>Package Price: $997/month</strong></p>
+  </div>
+</section>
+
+<!-- TEMPLATES -->
+<section class="page" id="templates">
+  <span class="section-num">Appendix</span>
+  <h2 class="section">Automation Templates &amp; Scripts</h2>
+  <div class="section-line"></div>
+
+  <h3>n8n Webhook Trigger Setup</h3>
+  <div class="template-box">
+    <div class="title">Webhook Configuration</div>
+    <pre>
+// n8n HTTP Request Node Configuration
+{
+  "method": "POST",
+  "path": "lead-capture",
+  "responseMode": "responseNode",
+  "options": {
+    "rawBody": false
+  }
+}
+
+// Webhook receives JSON:
+{
+  "name": "{{name}}",
+  "email": "{{email}}",
+  "phone": "{{phone}}",
+  "message": "{{message}}",
+  "source": "website_form"
+}
+    </pre>
+  </div>
+
+  <h3>Zapier/Make.com Quick Setup</h3>
+  <div class="template-box">
+    <div class="title">Trigger: New Form Submission</div>
+    <pre>
+MODULES NEEDED:
+1. Webhook (Catch Hook)
+2. Filter (Only continue if email exists)
+3. Google Sheets (Add Row)
+4. Email by Zapier (Send Instant Reply)
+5. Delay (Wait 3 days)
+6. Filter (Check if responded)
+7. Email (Send Follow-up)
+    </pre>
+  </div>
+
+  <h3>Google Business Profile Auto-Reply Setup</h3>
+  <div class="template-box">
+    <div class="title">Message Template (Set in GBP Settings)</div>
+    <pre>
+Thanks for messaging {{business_name}}!
+We'll respond to your inquiry within 2 hours.
+To book a consultation now, click here: [LINK]
+- The {{business_name}} Team
+    </pre>
+  </div>
+
+  <h3>Review Request API Integration</h3>
+  <div class="template-box">
+    <div class="title">Google Places API Review Link Generation</div>
+    <pre>
+// Get your Google Place ID:
+// https://developers.google.com/maps/documentation/places/web-service/place-id
+
+// Review link format:
+const reviewLink = `https://search.google.com/local/writereview?placeid=${placeId}`;
+
+// Embed in SMS/Email:
+`Hi ${customerName}! We'd love your feedback: ${reviewLink}`
+    </pre>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section class="page" id="metrics">
+  <span class="section-num">Appendix</span>
+  <h2 class="section">Success Metrics &amp; Tracking</h2>
+  <div class="section-line"></div>
+
+  <h3>Week 1 Metrics</h3>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="value">50</div>
+      <div class="label">Companies Audited</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">30+</div>
+      <div class="label">Qualified Prospects</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">8</div>
+      <div class="label">Below Score Threshold</div>
+    </div>
+  </div>
+
+  <h3>Week 2 Metrics</h3>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="value">2</div>
+      <div class="label">Workflows Built</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">100%</div>
+      <div class="label">Test Pass Rate</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">3</div>
+      <div class="label">Integration Points</div>
+    </div>
+  </div>
+
+  <h3>Week 3 Metrics</h3>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="value">25</div>
+      <div class="label">Videos Sent</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">3%</div>
+      <div class="label">Reply Rate Target</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">5</div>
+      <div class="label">Meetings Booked</div>
+    </div>
+  </div>
+
+  <h3>Week 4 Metrics</h3>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="value">2-3</div>
+      <div class="label">Trials Active</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">10+</div>
+      <div class="label">Leads Captured</div>
+    </div>
+    <div class="metric-card">
+      <div class="value">3-5</div>
+      <div class="label">Reviews Generated</div>
+    </div>
+  </div>
+
+  <div class="final-block">
+    <h3>Your 30-Day Target</h3>
+    <div class="outcome">
+      <div class="outcome-item">
+        <div class="num">2-3</div>
+        <div>Recurring Retainers</div>
+      </div>
+      <div class="outcome-item">
+        <div class="num">$2-3K</div>
+        <div>Monthly Recurring Revenue</div>
+      </div>
+      <div class="outcome-item">
+        <div class="num">∞</div>
+        <div>Scalability</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Automation Templates &amp; Swipe Files</title>
+<style>
+:root {
+  --accent: #E8A020;
+  --ink: #1C1C2B;
+  --muted: #6B6B7B;
+  --paper: #F8F6F1;
+  --rule: #E0DDD5;
+  --card-bg: #FFFFFF;
+  --code-bg: #1E1E2E;
+  --code-text: #A6E3A1;
+}
+
+@page { size: A4 portrait; margin: 14mm 12mm 18mm; }
+
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  margin: 0; padding: 0;
+  font-size: 10pt;
+  line-height: 1.55;
+}
+
+.cover {
+  page-break-after: always;
+  min-height: 260mm;
+  background: linear-gradient(135deg, #2D2D3F 0%, #1C1C2B 100%);
+  color: #F5F2EC;
+  padding: 50mm 18mm 18mm;
+}
+
+.cover-tag {
+  display: inline-block;
+  background: var(--accent);
+  color: #1C1C2B;
+  padding: 6px 14px;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.cover h1 {
+  font-size: 32pt;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 16px 0;
+  color: #FFFFFF;
+}
+
+.cover .subtitle {
+  font-size: 13pt;
+  line-height: 1.5;
+  color: rgba(245,242,236,0.85);
+  margin: 0 0 30px 0;
+}
+
+.page { padding: 15mm 18mm; page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+
+.section-num {
+  display: block;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h2.section {
+  font-size: 20pt;
+  margin: 0 0 12px 0;
+  line-height: 1.2;
+}
+
+.section-line {
+  height: 3px;
+  width: 50px;
+  background: var(--accent);
+  margin-bottom: 20px;
+}
+
+.template-block {
+  background: var(--card-bg);
+  border: 1px solid var(--rule);
+  margin: 20px 0;
+}
+
+.template-header {
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.template-header h3 {
+  margin: 0;
+  font-size: 12pt;
+}
+
+.template-header .tag {
+  background: var(--accent);
+  color: var(--ink);
+  padding: 4px 10px;
+  font-size: 8pt;
+  font-weight: 700;
+}
+
+.template-content {
+  padding: 20px;
+}
+
+.code-block {
+  background: var(--code-bg);
+  color: var(--code-text);
+  font-family: 'Courier New', Consolas, monospace;
+  font-size: 8pt;
+  padding: 15px;
+  margin: 10px 0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  line-height: 1.4;
+}
+
+.email-block {
+  background: #FAFAFA;
+  border: 1px solid var(--rule);
+  padding: 20px;
+  margin: 15px 0;
+}
+
+.email-block .email-meta {
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 10px 15px;
+  margin: -20px -20px 15px -20px;
+}
+
+.email-block .meta-row {
+  display: flex;
+  gap: 20px;
+  font-size: 9pt;
+}
+
+.email-block .meta-label {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.email-block .email-body {
+  color: #333;
+  line-height: 1.7;
+}
+
+.config-block {
+  background: #F5F5F5;
+  border-left: 4px solid var(--accent);
+  padding: 15px;
+  margin: 15px 0;
+}
+
+.config-block h4 {
+  margin: 0 0 10px 0;
+  font-size: 10pt;
+}
+
+.config-row {
+  display: flex;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.config-row:last-child {
+  border-bottom: none;
+}
+
+.config-key {
+  font-weight: 600;
+  min-width: 140px;
+  color: var(--muted);
+}
+
+.config-value {
+  flex: 1;
+  font-family: 'Courier New', monospace;
+  font-size: 9pt;
+}
+
+.n8n-diagram {
+  background: #FAFAFA;
+  border: 1px solid var(--rule);
+  padding: 20px;
+  margin: 15px 0;
+  text-align: center;
+}
+
+.n8n-diagram .node {
+  display: inline-block;
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 8px 16px;
+  margin: 5px;
+  font-size: 9pt;
+  border-radius: 4px;
+}
+
+.n8n-diagram .arrow {
+  display: block;
+  color: var(--accent);
+  font-size: 16pt;
+  margin: 5px 0;
+}
+
+.sms-block {
+  background: #E8F5E9;
+  border: 2px solid #4CAF50;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+.sms-block .label {
+  font-weight: 700;
+  font-size: 9pt;
+  color: #2E7D32;
+  margin-bottom: 8px;
+}
+
+.sms-block .message {
+  font-size: 11pt;
+  line-height: 1.6;
+}
+
+.variable {
+  background: #FFF9C4;
+  padding: 0 4px;
+  font-family: 'Courier New', monospace;
+}
+
+.tip-box {
+  background: rgba(232, 160, 32, 0.1);
+  border-left: 4px solid var(--accent);
+  padding: 12px 15px;
+  margin: 15px 0;
+}
+
+.tip-box .label {
+  font-weight: 700;
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <span class="cover-tag">Templates &amp; Scripts</span>
+  <h1>Automation Templates &amp; Swipe Files</h1>
+  <p class="subtitle">Copy-paste-ready workflows, email templates, SMS scripts, and n8n configurations for your automation agency.</p>
+</section>
+
+<!-- n8n WORKFLOWS -->
+<section class="page">
+  <span class="section-num">Workflows</span>
+  <h2 class="section">n8n Lead-Capture Workflow</h2>
+  <div class="section-line"></div>
+
+  <div class="n8n-diagram">
+    <div class="node">Webhook (POST)</div>
+    <span class="arrow">↓</span>
+    <div class="node">IF: Email Exists</div>
+    <span class="arrow">↓</span>
+    <div class="node">Send Email</div>
+    <span class="arrow">↓</span>
+    <div class="node">Add to Google Sheets</div>
+    <span class="arrow">↓</span>
+    <div class="node">Delay (3 days)</div>
+    <span class="arrow">↓</span>
+    <div class="node">Check Response</div>
+    <span class="arrow">↓</span>
+    <div class="node">Send Follow-up</div>
+  </div>
+
+  <div class="template-block">
+    <div class="template-header">
+      <h3>Webhook Node Configuration</h3>
+      <span class="tag">Step 1</span>
+    </div>
+    <div class="template-content">
+      <div class="code-block">// Webhook Endpoint Settings
+{
+  "path": "lead-capture",
+  "method": "POST",
+  "responseMode": "responseNode",
+  "options": {
+    "rawBody": false,
+    "binaryData": false
+  }
+}
+
+// Expected JSON Payload
+{
+  "name": "John Smith",
+  "email": "john@example.com",
+  "phone": "555-123-4567",
+  "message": "I need a quote for roof repair",
+  "source": "website_form",
+  "timestamp": "2024-01-15T10:30:00Z"
+}</div>
+    </div>
+  </div>
+
+  <div class="template-block">
+    <div class="template-header">
+      <h3>Email Response Node</h3>
+      <span class="tag">Step 2</span>
+    </div>
+    <div class="template-content">
+      <div class="code-block">// Gmail / Email Node Settings
+{
+  "to": "{{ $json.email }}",
+  "subject": "Thanks for reaching out, {{ $json.name }}!",
+  "body": "Hi {{ $json.name }},\n\nWe've received your inquiry and a team member will follow up within 2 hours.\n\nIn the meantime, feel free to book a consultation directly: https://yourbooking.com\n\nBest regards,\n{{businessName}} Team",
+  "fromName": "{{businessName}}",
+  "replyTo": "hello@yourdomain.com"
+}</div>
+    </div>
+  </div>
+
+  <div class="template-block">
+    <div class="template-header">
+      <h3>Google Sheets Node</h3>
+      <span class="tag">Step 3</span>
+    </div>
+    <div class="template-content">
+      <div class="code-block">// Add Row to Spreadsheet
+{
+  "operation": "append",
+  "sheetId": "YOUR_SHEET_ID",
+  "range": "A:F",
+  "options": {
+    "valueInputMode": "USER_ENTERED"
+  },
+  "columns": {
+    "name": "{{ $json.name }}",
+    "email": "{{ $json.email }}",
+    "phone": "{{ $json.phone }}",
+    "message": "{{ $json.message }}",
+    "source": "{{ $json.source }}",
+    "date": "{{ $now }}",
+    "status": "New"
+  }
+}</div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <div class="label">Setup Tip</div>
+    <p>Create your Google Sheet with columns: Name, Email, Phone, Message, Source, Date, Status before connecting the workflow.</p>
+  </div>
+</section>
+
+<!-- REVIEW GENERATOR -->
+<section class="page">
+  <span class="section-num">Workflows</span>
+  <h2 class="section">Review Generator Workflow</h2>
+  <div class="section-line"></div>
+
+  <div class="n8n-diagram">
+    <div class="node">Schedule Trigger</div>
+    <span class="arrow">↓</span>
+    <div class="node">Google Sheets Lookup</div>
+    <span class="arrow">↓</span>
+    <div class="node">IF: Status = Complete</div>
+    <span class="arrow">↓</span>
+    <div class="node">Delay (1 hour)</div>
+    <span class="arrow">↓</span>
+    <div class="node">Send SMS/Email</div>
+    <span class="arrow">↓</span>
+    <div class="node">Update Row</div>
+  </div>
+
+  <div class="template-block">
+    <div class="template-header">
+      <h3>Google Places Review Link Generator</h3>
+      <span class="tag">Setup</span>
+    </div>
+    <div class="template-content">
+      <div class="config-block">
+        <h4>Get Your Google Place ID</h4>
+        <div class="config-row">
+          <span class="config-key">1. Visit:</span>
+          <span class="config-value">https://developers.google.com/maps/documentation/places/web-service/place-id</span>
+        </div>
+        <div class="config-row">
+          <span class="config-key">2. Search for your business name</span>
+          <span class="config-value"></span>
+        </div>
+        <div class="config-row">
+          <span class="config-key">3. Copy the Place ID</span>
+          <span class="config-value">e.g., ChIJ5TCOcRaYpBIRCmZHTz37DtI</span>
+        </div>
+      </div>
+
+      <div class="code-block">// Review Link Format
+const placeId = "YOUR_PLACE_ID";
+const reviewLink = `https://search.google.com/local/writereview?placeid=${placeId}`;
+
+// Example Output:
+// https://search.google.com/local/writereview?placeid=ChIJ5TCOcRaYpBIRCmZHTz37DtI</div>
+    </div>
+  </div>
+
+  <div class="template-block">
+    <div class="template-header">
+      <h3>Review Request SMS Template</h3>
+      <span class="tag">SMS</span>
+    </div>
+    <div class="template-content">
+      <div class="sms-block">
+        <div class="label">Message (160 chars max recommended)</div>
+        <div class="message">
+Hi {{customerName}}, great working with you on your {{serviceType}}! We'd love your feedback: {{reviewLink}}
+
+- {{businessName}} Team
+        </div>
+      </div>
+      <div class="config-block">
+        <h4>Variables</h4>
+        <div class="config-row">
+          <span class="config-key">{{customerName}}</span>
+          <span class="config-value">Customer's first name from your CRM</span>
+        </div>
+        <div class="config-row">
+          <span class="config-key">{{serviceType}}</span>
+          <span class="config-value">The type of service you provided</span>
+        </div>
+        <div class="config-row">
+          <span class="config-key">{{reviewLink}}</span>
+          <span class="config-value">Your Google Places review URL</span>
+        </div>
+        <div class="config-row">
+          <span class="config-key">{{businessName}}</span>
+          <span class="config-value">Your client's business name</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMAIL TEMPLATES -->
+<section class="page">
+  <span class="section-num">Swipe Files</span>
+  <h2 class="section">Email Outreach Templates</h2>
+  <div class="section-line"></div>
+
+  <div class="email-block">
+    <div class="email-meta">
+      <div class="meta-row">
+        <span><span class="meta-label">Subject:</span> Quick audit of [Company Name]'s website</span>
+        <span><span class="meta-label">Type:</span> Initial Outreach</span>
+      </div>
+    </div>
+    <div class="email-body">
+      Hi {{firstName}},<br><br>
+      I noticed {{companyName}} on Google and checked out your website. Quick question: are you capturing all the inquiries coming in?<br><br>
+      I made a 3-minute video showing a few opportunities I spotted—nothing pushy, just observations. If you're curious:<br><br>
+      <strong>[VIDEO_LINK]</strong><br><br>
+      I'm offering a 7-day free trial of an automation system that captures missed leads and generates Google reviews automatically.<br><br>
+      No commitment needed. Would love to show you what's possible.<br><br>
+      {{yourName}}
+    </div>
+  </div>
+
+  <div class="email-block">
+    <div class="email-meta">
+      <div class="meta-row">
+        <span><span class="meta-label">Subject:</span> Following up on the video</span>
+        <span><span class="meta-label">Type:</span> Day 3 Follow-up</span>
+      </div>
+    </div>
+    <div class="email-body">
+      Hi {{firstName}},<br><br>
+      Just circling back on the video I sent a few days ago. Did you get a chance to watch it?<br><br>
+      I know you're busy running {{companyName}}, so no pressure. But if you're curious about how other {{industryType}} businesses are capturing leads that used to slip through the cracks, I'd love to chat.<br><br>
+      Either way—let me know if you'd like me to take another look at your site. Always happy to help.<br><br>
+      {{yourName}}
+    </div>
+  </div>
+
+  <div class="email-block">
+    <div class="email-meta">
+      <div class="meta-row">
+        <span><span class="meta-label">Subject:</span> Quick question about your lead flow</span>
+        <span><span class="meta-label">Type:</span> Final Follow-up</span>
+      </div>
+    </div>
+    <div class="email-body">
+      Hi {{firstName}},<br><br>
+      Last one from me! I wanted to reach out one more time about the automation system.<br><br>
+      Here's the deal: I'm only taking on <strong>2 more clients</strong> this month for free trials. After that, spots fill up.<br><br>
+      If you're at all curious, let me know and I'll send over the details. If not, totally understand—I'll stop bugging you.<br><br>
+      Either way, best of luck with {{companyName}}!<br><br>
+      {{yourName}}
+    </div>
+  </div>
+
+  <div class="email-block">
+    <div class="email-meta">
+      <div class="meta-row">
+        <span><span class="meta-label">Subject:</span> Your free trial results</span>
+        <span><span class="meta-label">Type:</span> Trial Conversion</span>
+      </div>
+    </div>
+    <div class="email-body">
+      Hi {{firstName}},<br><br>
+      After your 7-day trial, here's what we captured for {{companyName}}:<br><br>
+      <ul>
+        <li><strong>12 missed inquiry leads</strong> (calls and website forms)</li>
+        <li><strong>4 new Google reviews</strong> (vs. 0 the month before)</li>
+        <li><strong>45-minute average response time</strong> (was 4+ hours)</li>
+      </ul>
+      <br>
+      At a conservative $500 per lead, that's <strong>$6,000 in recovered revenue</strong>—against a $997/month retainer.<br><br>
+      Ready to make this permanent? I can have everything running by tomorrow.<br><br>
+      {{yourName}}
+    </div>
+  </div>
+</section>
+
+<!-- SMS TEMPLATES -->
+<section class="page">
+  <span class="section-num">Swipe Files</span>
+  <h2 class="section">SMS Templates</h2>
+  <div class="section-line"></div>
+
+  <div class="template-block">
+    <div class="template-header">
+      <h3>Initial Contact (Text Message)</h3>
+      <span class="tag">Cold Outreach</span>
+    </div>
+    <div class="template-content">
+      <div class="sms-block">
+        <div class="message">
+Hi {{firstName}}, I sent you a quick video looking at {{companyName}}'s website. I found a few easy ways to capture more leads—worth 3 minutes. [VIDEO_LINK]
+
+- {{yourName}}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-block">
+    <div class="template-header">
+      <h3>Reply to Inquiry</h3>
+      <span class="tag">Auto-Response</span>
+    </div>
+    <div class="template-content">
+      <div class="sms-block">
+        <div class="message">
+Hi {{customerName}}! Thanks for reaching out to {{businessName}}. A team member will follow up within 2 hours. Need immediate help? Call us at {{phoneNumber}}.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-block">
+    <div class="template-header">
+      <h3>Review Request</h3>
+      <span class="tag">Post-Job</span>
+    </div>
+    <div class="template-content">
+      <div class="sms-block">
+        <div class="message">
+Hi {{customerName}}! Great working with you on your {{serviceType}} today. If you have a moment, we'd really appreciate a quick Google review: {{reviewLink}}
+
+- {{businessName}} Team
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-block">
+    <div class="template-header">
+      <h3>Missed Call Follow-up</h3>
+      <span class="tag">Recovery</span>
+    </div>
+    <div class="template-content">
+      <div class="sms-block">
+        <div class="message">
+Hi {{customerName}}, we missed your call! We offer {{serviceType}} and can usually respond within 2 hours. Reply Y to get a callback, or visit {{bookingUrl}} to book online.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-block">
+    <div class="template-header">
+      <h3>Trial Conversion</h3>
+      <span class="tag">Retainer</span>
+    </div>
+    <div class="template-content">
+      <div class="sms-block">
+        <div class="message">
+Hi {{firstName}}! Your 7-day trial showed {{leadsCaptured}} captured leads and {{reviewsGenerated}} reviews—that's ~${{recoveredValue}} in recovered revenue. Want to lock in $997/month ongoing? Reply YES and I'll set it up.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <div class="label">SMS Best Practices</div>
+    <p>Keep texts under 160 characters when possible. Always include the sender's name. Use UTM parameters to track which messages convert. Get consent before texting business owners.</p>
+  </div>
+</section>
+
+<!-- LINKEDIN TEMPLATES -->
+<section class="page">
+  <span class="section-num">Swipe Files</span>
+  <h2 class="section">LinkedIn Templates</h2>
+  <div class="section-line"></div>
+
+  <div class="template-block">
+    <div class="template-header">
+      <h3>Connection Request</h3>
+      <span class="tag">Initial</span>
+    </div>
+    <div class="template-content">
+      <div class="email-block" style="background: #F0F0F0;">
+        <div class="email-body">
+          Hi {{firstName}}! I came across {{companyName}} and noticed some great opportunities to capture more leads from your website. Would love to share what I found—no obligation. Let me know if you're open to a quick chat.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-block">
+    <div class="template-header">
+      <h3>Follow-up Message</h3>
+      <span class="tag">Day 5</span>
+    </div>
+    <div class="template-content">
+      <div class="email-block" style="background: #F0F0F0;">
+        <div class="email-body">
+          Hey {{firstName}}! Just following up on my note. I put together a quick video showing a few automation opportunities for {{industryType}} businesses—might be worth 3 minutes of your time. Here's the link: [VIDEO_LINK]
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-block">
+    <div class="template-header">
+      <h3>Message After Connecting</h3>
+      <span class="tag">Engagement</span>
+    </div>
+    <div class="template-content">
+      <div class="email-block" style="background: #F0F0F0;">
+        <div class="email-body">
+          Thanks for connecting, {{firstName}}! I help {{industryType}} businesses capture leads that slip through the cracks. Made a quick video with specific observations—I think you'll find it interesting. Happy to chat more if you'd like.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <div class="label">LinkedIn Best Practices</div>
+    <p>Personalize based on their profile. Reference something specific they posted or their company's recent activity. Keep messages under 300 characters. Don't pitch immediately—build rapport first.</p>
+  </div>
+</section>
+
+</body>
+</html>
